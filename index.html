@@ -938,6 +938,19 @@
 
     footer { text-align: center; padding: 18px 14px 30px; font-size: 12.5px; color: var(--text-light); }
 
+    .jump-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .jump-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border: 1px solid transparent;
+    }
+    .jump-link:hover { border-color: var(--primary); }
+
     @media (max-width: 640px) {
       .main-tabs { gap: 6px; padding: 8px; }
       .tab-btn { font-size: 12.5px; padding: 8px 6px; flex-direction: column; gap: 3px; }
@@ -962,27 +975,27 @@
     </div>
   </header>
 
-  <!-- STICKY NAVIGATION -->
+  <!-- STICKY NAVIGATION (3 TAB CHÍNH: ÔN LÝ THUYẾT · LUYỆN ĐỀ · LUYỆN NÓI) -->
   <nav class="nav-wrap" aria-label="Điều hướng chính">
     <div class="main-tabs">
       <button class="tab-btn active" data-tab="theory" type="button">
         <span>📘</span>
-        <span>Lý thuyết &amp; Ngữ pháp</span>
-      </button>
-      <button class="tab-btn" data-tab="vocab" type="button">
-        <span>🔤</span>
-        <span>Từ vựng</span>
+        <span>Ôn lý thuyết</span>
       </button>
       <button class="tab-btn" data-tab="practice" type="button">
         <span>📝</span>
-        <span>Luyện tập &amp; Speaking</span>
+        <span>Luyện đề</span>
+      </button>
+      <button class="tab-btn" data-tab="speaking" type="button">
+        <span>🎤</span>
+        <span>Luyện nói</span>
       </button>
     </div>
   </nav>
 
   <main class="container">
 
-    <!-- ==================== TAB 1: LÝ THUYẾT & NGỮ PHÁP ==================== -->
+    <!-- ==================== TAB 1: ÔN LÝ THUYẾT ==================== -->
     <section id="tab-theory" class="tab-panel active">
       <div class="card">
         <div class="section-head">
@@ -993,17 +1006,23 @@
         <div class="progress-track">
           <div class="progress-fill" id="grammarProgressBar" style="width:0%"></div>
         </div>
+        <div class="jump-bar">
+          <a class="jump-link" href="#sec-phonetics">🔊 Ngữ âm (Units 1 – 6)</a>
+          <a class="jump-link" href="#sec-verbs">⚡ Bảng V1 → V2/ed (26 động từ)</a>
+          <a class="jump-link" href="#sec-grammar">📝 Ngữ pháp &amp; Trắc nghiệm</a>
+          <a class="jump-link" href="#sec-vocab">📚 Kho Từ vựng (150 từ)</a>
+        </div>
       </div>
 
       <!-- Phonetics Quick Cards -->
-      <div class="section-head">
+      <div class="section-head" id="sec-phonetics">
         <h2 class="section-title">🔊 Thẻ Ngữ âm trọng tâm (Units 1 – 6)</h2>
         <span class="badge">Nhấn vào từ để nghe phát âm</span>
       </div>
       <div class="phonetic-grid" id="phoneticGrid"></div>
 
       <!-- V1 -> V2/ed Quick Review Bank -->
-      <div class="verb-bank">
+      <div class="verb-bank" id="sec-verbs">
         <div class="section-head" style="margin-bottom:6px;">
           <h3 class="section-title" style="font-size:16.5px;">⚡ Bảng ôn tập nhanh động từ V1 → V2/ed (26 động từ)</h3>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -1017,58 +1036,58 @@
       </div>
 
       <!-- Grammar Structure Quizzes -->
-      <div class="section-head" style="margin-top:8px;">
+      <div class="section-head" id="sec-grammar" style="margin-top:8px;">
         <h2 class="section-title">📝 Trắc nghiệm Cấu trúc Ngữ pháp (Units 1 – 6)</h2>
         <button class="btn btn-sm btn-soft" type="button" id="resetGrammarBtn">🔄 Làm lại phần ngữ pháp</button>
       </div>
       <div id="grammarQuizContainer"></div>
+
+      <!-- Kho Từ vựng (trong Tab 1: Ôn lý thuyết) -->
+      <div id="sec-vocab" style="margin-top:26px;">
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">📚 Từ vựng cốt lõi theo Unit (Units 1 – 6 · 150 từ)</h2>
+            <span class="badge badge-ok" id="vocabTotalBadge">Tổng đúng: 0 / 150</span>
+          </div>
+          <div class="filter-bar" id="vocabUnitTabs"></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="vocabUnitBar" style="width:0%"></div>
+          </div>
+          <p style="margin:10px 0 0; font-size:13.5px; color:var(--text-muted);">
+            💡 <strong>Cách làm:</strong> Mỗi từ hiển thị <strong>chữ cái đầu cố định</strong> và nghĩa tiếng Việt trong ngoặc. Điền phần còn lại rồi bấm <strong>✓</strong> (kiểm tra từng từ), <strong>💡</strong> (gợi ý chữ cái), hoặc <strong>Kiểm tra cả Unit</strong>.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="vocab-toolbar">
+            <div>
+              <h3 style="margin:0; font-size:17px; color:var(--primary-hover);" id="vocabCurrentTitle">Unit 1: Hobbies</h3>
+              <div style="font-size:13px; color:var(--text-muted); margin-top:2px;" id="vocabUnitStats">Đúng 0 / 0 từ</div>
+            </div>
+            <div class="vocab-actions">
+              <button class="btn btn-primary" type="button" id="checkVocabBtn">✅ Kiểm tra cả Unit</button>
+              <button class="btn btn-soft" type="button" id="revealVocabBtn">👁️ Hiện đáp án</button>
+              <button class="btn" type="button" id="resetVocabBtn">🔄 Xóa ô Unit này</button>
+            </div>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom:12px;">
+            <button class="pill active" data-vfilter="all" type="button">Tất cả từ</button>
+            <button class="pill" data-vfilter="todo" type="button">Chưa đúng / Chưa làm</button>
+            <button class="pill" data-vfilter="ok" type="button">Đã đúng</button>
+          </div>
+
+          <div class="vocab-list" id="vocabList"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== TAB 2: TỪ VỰNG ==================== -->
-    <section id="tab-vocab" class="tab-panel">
-      <div class="card">
-        <div class="section-head">
-          <h2 class="section-title">📚 Từ vựng cốt lõi theo Unit (150 từ)</h2>
-          <span class="badge badge-ok" id="vocabTotalBadge">Tổng đúng: 0 / 150</span>
-        </div>
-        <div class="filter-bar" id="vocabUnitTabs"></div>
-        <div class="progress-track">
-          <div class="progress-fill" id="vocabUnitBar" style="width:0%"></div>
-        </div>
-        <p style="margin:10px 0 0; font-size:13.5px; color:var(--text-muted);">
-          💡 <strong>Cách làm:</strong> Mỗi từ hiển thị <strong>chữ cái đầu cố định</strong> và nghĩa tiếng Việt trong ngoặc. Điền phần còn lại rồi bấm <strong>✓</strong> (kiểm tra từng từ), <strong>💡</strong> (gợi ý chữ cái), hoặc <strong>Kiểm tra cả Unit</strong>.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="vocab-toolbar">
-          <div>
-            <h3 style="margin:0; font-size:17px; color:var(--primary-hover);" id="vocabCurrentTitle">Unit 1: Hobbies</h3>
-            <div style="font-size:13px; color:var(--text-muted); margin-top:2px;" id="vocabUnitStats">Đúng 0 / 0 từ</div>
-          </div>
-          <div class="vocab-actions">
-            <button class="btn btn-primary" type="button" id="checkVocabBtn">✅ Kiểm tra cả Unit</button>
-            <button class="btn btn-soft" type="button" id="revealVocabBtn">👁️ Hiện đáp án</button>
-            <button class="btn" type="button" id="resetVocabBtn">🔄 Xóa ô Unit này</button>
-          </div>
-        </div>
-
-        <div class="filter-bar" style="margin-bottom:12px;">
-          <button class="pill active" data-vfilter="all" type="button">Tất cả từ</button>
-          <button class="pill" data-vfilter="todo" type="button">Chưa đúng / Chưa làm</button>
-          <button class="pill" data-vfilter="ok" type="button">Đã đúng</button>
-        </div>
-
-        <div class="vocab-list" id="vocabList"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: LUYỆN TẬP & SPEAKING ==================== -->
+    <!-- ==================== TAB 2: LUYỆN ĐỀ ==================== -->
     <section id="tab-practice" class="tab-panel">
       <div class="card">
         <div class="section-head">
           <h2 class="section-title">📝 Đề ôn tập tự đánh giá – Tiếng Anh 7 (30 câu)</h2>
-          <span class="badge">Language Focus · Reading · Writing</span>
+          <span class="badge">Units 1 – 6 · Language Focus · Reading · Writing</span>
         </div>
 
         <div class="student-bar">
@@ -1123,7 +1142,10 @@
         </button>
         <button class="btn" type="button" id="resetTestBtn">🔄 Làm lại đề 30 câu</button>
       </div>
+    </section>
 
+    <!-- ==================== TAB 3: LUYỆN NÓI (SPEAKING LAB 6 CARDS) ==================== -->
+    <section id="tab-speaking" class="tab-panel">
       <!-- SPEAKING LAB (6 CARDS) -->
       <section class="speaking-lab" id="speakingLab">
         <div class="section-head">
